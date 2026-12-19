@@ -308,7 +308,7 @@ function render(input,layout){
     const rot=[0,90,-90,180][idx-parts.length];
     content+='<path transform="translate('+(x+5.5)+' '+y+') rotate('+rot+')" fill="#57777f" d="M0 -10V2" stroke="#79949d" stroke-width="1.6"/><path transform="translate('+(x+5.5)+' '+y+') rotate('+rot+')" fill="#57777f" d="M-6 -3H6L0 6Z"/>';
    }else{
-    const signal=layout?(both?(col<41?line.slice(0,42):line.slice(42)):line):line;const active=signal.includes('🔥')&&(!signal.includes('🔒')||col%42>19);const tone=/Cross-attention/.test(word)||heading?'#007367':active?'#0a564e':'#1f3547';
+    const signal=layout?(both?(col<41?line.slice(0,42):line.slice(42)):line):line;const active=signal.includes('🔥')&&(!signal.includes('🔒')||(col%42>19)===(signal.indexOf('🔥')>signal.indexOf('🔒')));const tone=/Cross-attention/.test(word)||heading?'#007367':active?'#0a564e':'#1f3547';
     const emoji=word==='🔥'||word==='🔒';
     content+='<text x="'+x+'" y="'+(y+6)+'" fill="'+tone+'" font-weight="'+(heading||active?'bold':'normal')+'" '+(emoji?'':'textLength="'+dx*len+'" lengthAdjust="spacingAndGlyphs"')+'>'+escape(word)+'</text>';
    }
